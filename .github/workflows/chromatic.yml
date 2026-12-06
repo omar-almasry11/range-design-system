@@ -1,0 +1,35 @@
+name: Publish Storybook to Chromatic
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  chromatic:
+    runs-on: ubuntu-latest
+    env:
+      CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Chromatic compares each build with its git ancestors.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build-storybook
+      - name: Publish to Chromatic
+        # Skipped until the CHROMATIC_PROJECT_TOKEN secret is added.
+        if: env.CHROMATIC_PROJECT_TOKEN != ''
+        uses: chromaui/action@v11
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          storybookBuildDir: storybook-static
+          # Publish even when stories changed; review changes in Chromatic.
+          exitZeroOnChanges: true
+          # Changes merged to main become the new baselines.
+          autoAcceptChanges: main
