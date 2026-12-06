@@ -1,0 +1,168 @@
+{
+  "sections": {
+    "advisorPlanningCallout": {
+      "id": "homepage-advisor-planning-callout",
+      "name": "Homepage - Advisor Planning Callout",
+      "systemName": "advisor-planning-callout",
+      "phraseItems": [
+        {
+          "id": "advisor-callout-phrase-antarctica-cruise",
+          "text": "Antarctica cruise",
+          "image": "ship.svg"
+        },
+        {
+          "id": "advisor-callout-phrase-family-beach-vacation",
+          "text": "family beach vacation",
+          "image": "seashell.svg"
+        },
+        {
+          "id": "advisor-callout-phrase-road-trip-through-tuscany",
+          "text": "road trip through Tuscany",
+          "image": "map.svg"
+        },
+        {
+          "id": "advisor-callout-phrase-art-filled-city-break",
+          "text": "art-filled city break",
+          "image": "colors.svg"
+        },
+        {
+          "id": "advisor-callout-phrase-broadway-weekend",
+          "text": "Broadway weekend",
+          "image": "masks.svg"
+        }
+      ],
+      "linkText": "Find an advisor",
+      "linkUrl": "/advisors"
+    },
+    "featuredOffersShowcase": {
+      "id": "homepage-featured-offers",
+      "name": "Homepage - Featured Offers",
+      "systemName": "featured-offers-showcase",
+      "title": "The latest offers",
+      "intro": "Exceptional journeys and thoughtful extras, selected for you.",
+      "linkText": "Explore all offers",
+      "linkUrl": "/offers"
+    },
+    "advisorMatchShowcase": {
+      "id": "advisor-match-showcase-home",
+      "name": "Homepage - Advisor Match Showcase",
+      "systemName": "advisor-match-showcase",
+      "title": "Start planning your dream trip with an Ensemble travel advisor",
+      "linkText": "Find your match",
+      "linkUrl": "/advisors"
+    },
+    "advisorMatchShowcaseCruiseLines": {
+      "id": "advisor-match-showcase-cruise-lines",
+      "name": "Cruise Lines & Ships - Advisor Match Showcase",
+      "systemName": "advisor-match-showcase",
+      "title": "Start planning your dream trip with an Ensemble travel advisor",
+      "linkText": "Find your match",
+      "linkUrl": "/advisors",
+      "specialization": "Cruise"
+    }
+  },
+  "specializations": [
+    {
+      "name": "Adventure",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/kazakhstan_images/kazakhstan_tourist_attractions_bozzhyra_gorge.jpg",
+      "imageAlt": "A hiker with a backpack walks along a narrow ridge above the pale canyons and chalk pillars of Bozzhyra, Kazakhstan."
+    },
+    {
+      "name": "Arts",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/losangelesguide_images/best_museums_in_la_los_angeles_county_museum_of_art_exhibition.jpg",
+      "imageAlt": "Visitors look at modern paintings and sculptures in a bright, skylit gallery at the Los Angeles County Museum of Art."
+    },
+    {
+      "name": "Beach",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/curacao_guide_images/best_beaches_in_curacao_playa_daaibooi.jpg",
+      "imageAlt": "Aerial view of thatched umbrellas, palm trees and white sand meeting turquoise water at Playa Daaibooi, Curaçao."
+    },
+    {
+      "name": "Cruise",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/cunard_images/cunard_alaska_queen_elizabeth.jpg",
+      "imageAlt": "A large ocean liner sails past snow-capped mountains on calm green water in Alaska."
+    },
+    {
+      "name": "Culinary",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/bangkokguide_images/bangkok_bestfood_opener.jpg",
+      "imageAlt": "A cook uses a blowtorch over skewers of grilled meat on a street-food grill in Bangkok."
+    },
+    {
+      "name": "Educational",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/losangelesguide_images/best_museums_in_la_natural_history_museum.jpg",
+      "imageAlt": "Tyrannosaurus and Triceratops skeletons face off in an ornate hall at the Natural History Museum of Los Angeles County."
+    },
+    {
+      "name": "Family",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/cta_images/calltoaction-family-subchannel-1.jpg",
+      "imageAlt": "A woman and a young child, seen from behind, hold hands on a rocky lookout above a coastal town and the sea."
+    },
+    {
+      "name": "Groups",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/wedding_party_abroad_images/wedding_party_abroad_friend_group.jpg",
+      "imageAlt": "A group of about a dozen friends walk together across a dry field in warm evening light."
+    },
+    {
+      "name": "Heritage",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/petra-images/petra-treasury-camel.jpg",
+      "imageAlt": "Two camels rest in front of Al-Khazneh, the Treasury, carved into rose-coloured sandstone at Petra, Jordan."
+    },
+    {
+      "name": "LGBTQ+",
+      "showInCallout": false,
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "name": "Luxury",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/montrealhotels_images/best_hotels_in_montreal_four_seasons_hotel_montreal_suite.jpg",
+      "imageAlt": "A hotel suite with a canopy bed and lounge chairs overlooks city towers at dusk through floor-to-ceiling windows."
+    },
+    {
+      "name": "Religious",
+      "showInCallout": false,
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "name": "Solo",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/travel_advisors_ai_images/travel_advisors_ai_woman_waiting_at_airport.jpg",
+      "imageAlt": "A woman with a suitcase and a passport waits by an airport window."
+    },
+    {
+      "name": "Sports",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/destination_race/midnight_sun_marathon3.jpg",
+      "imageAlt": "Trail runners with hydration packs run along a path across mountain moorland."
+    },
+    {
+      "name": "Weddings",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/wedding_party_abroad_images/wedding_party_abroad_scottish_highlands.jpg",
+      "imageAlt": "A bride and groom embrace on a grassy hillside overlooking the Quiraing in the Scottish Highlands."
+    },
+    {
+      "name": "Wellness",
+      "showInCallout": true,
+      "imageUrl": "./ds-photos/wellnesstraveldestinations_images/wellnesstraveldestinations-comohotels-yoga.jpg",
+      "imageAlt": "A woman, seen from behind, meditates in a yoga pose on a stone ledge facing forested mountains."
+    },
+    {
+      "name": "Youth",
+      "showInCallout": false,
+      "imageUrl": "",
+      "imageAlt": ""
+    }
+  ]
+}

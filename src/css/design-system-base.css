@@ -1,0 +1,41 @@
+/*
+  The design system's base rules: the few things that belong to every
+  component at once and so cannot sit on one. Imported by site.css (the site)
+  and by design-system.css (the library on its own).
+
+  Keep this short. A look that a component needs goes on the component.
+*/
+
+@layer base {
+  /* Running text never ends on a single word: the browser rebalances the
+     last lines of headings and paragraphs, including rich text from the CMS.
+     A `text-balance` or `text-wrap` utility on an element still wins.
+     Browsers without support wrap as before. */
+  :where(h1, h2, h3, h4, h5, h6, p, li, dd, dt, blockquote, figcaption) {
+    text-wrap: pretty;
+  }
+
+  /* v4 Preflight dropped the pointer cursor on buttons. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Keep keyboard focus unmistakable on every surface, including dark overlays. */
+:where(
+  a,
+  area[href],
+  button,
+  input[type='submit'],
+  summary,
+  [contenteditable='true'],
+  [role='button'],
+  [role='link'],
+  [role='menuitem'],
+  [tabindex]:not([tabindex='-1'])
+):focus-visible {
+  outline: 3px solid #000 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px #fff !important;
+}

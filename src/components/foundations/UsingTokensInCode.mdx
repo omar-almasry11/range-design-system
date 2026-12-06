@@ -1,0 +1,121 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Using tokens in code" />
+
+# Using tokens in code
+
+Tokens reach a component as Tailwind classes. There is nothing to import: if a class on a
+Foundations page exists, you can write it.
+
+## In a template
+
+Write the class on the element. A component has no class names of its own: what an element looks
+like is read where the element is.
+
+```vue
+<template>
+  <article class="flex flex-col gap-sp-m rounded-brd-sm bg-white p-sp-ml">
+    <p class="type-caption-1 text-primary uppercase">Travel guide</p>
+    <h3 class="type-heading-3 text-primary">Lisbon</h3>
+    <p class="type-subtitle-3 text-neutral-600">Seven hills and one river.</p>
+  </article>
+</template>
+```
+
+## Variants
+
+A prop that changes the look picks its classes from a lookup in the script, one entry per value.
+Every class is written out in full; a name assembled from pieces is never generated.
+
+```vue
+<script setup lang="ts">
+const TITLE: Record<'lg' | 'md', string> = {
+  lg: 'type-subtitle-1',
+  md: 'type-subtitle-2',
+}
+</script>
+
+<template>
+  <h2 class="m-0" :class="TITLE[size]">{{ title }}</h2>
+</template>
+```
+
+## States and content from elsewhere
+
+A state is a prefix on the class it changes. Rich text that arrives as HTML is reached from its
+container.
+
+```vue
+<template>
+  <a class="transition-colors duration-moderate hover:text-neutral-600">
+    <span class="in-[a:hover]:translate-x-[3px] motion-reduce:transition-none"
+      >→</span
+    >
+  </a>
+  <div class="[&_p]:m-0 [&_p+p]:mt-sp-m" v-html="body" />
+</template>
+```
+
+## In a style block
+
+The exception. A component keeps a scoped style block only for what a class cannot do: a
+`@keyframes` animation, or markup written by someone else, such as a HubSpot form. The block
+opens with a comment saying why it is there, and still uses the tokens.
+
+```vue
+<style scoped>
+/* HubSpot writes this markup; it cannot carry our classes. */
+@reference "@css/design-system.css";
+
+.newsletter-form :deep(.hs-input) {
+  @apply type-button text-primary;
+}
+</style>
+```
+
+## As a CSS variable
+
+Every token is also a variable, for the rare value a class cannot express: a calculation, or a
+style set from script.
+
+```css
+.book-cover {
+  padding: calc(var(--spacing-sp-m) * 1.5);
+  background: color-mix(in srgb, var(--color-white) 40%, transparent);
+}
+```
+
+## The rules
+
+<div className="sb-unstyled ds-do-dont">
+  <div className="ds-do">
+    <p className="ds-do-dont-label">Do</p>
+    <code>bg-accent text-primary</code>
+    <code>type-subtitle-3 text-neutral-600</code>
+    <code>p-sp-ml gap-sp-m</code>
+    <code>scr-1024:grid-cols-3</code>
+    <code>rounded-brd-m</code>
+  </div>
+  <div className="ds-dont">
+    <p className="ds-do-dont-label">Don't</p>
+    <code>bg-[#f9f5ef] text-[#020617]</code>
+    <code>text-lg font-light leading-snug</code>
+    <code>p-6 gap-4</code>
+    <code>lg:grid-cols-3</code>
+    <code>rounded-[20px]</code>
+  </div>
+</div>
+
+- **Name a token, never a value.** A hex code, a pixel size or a Tailwind default (`text-gray-600`,
+  `p-6`, `lg:`) bypasses the brand.
+- **Use complete type styles.** One `type-*` class, not a size plus a weight plus a line height.
+- **Let layout tokens do the responsive work.** `px-gutter` and `py-section` already change at
+  1024px; do not restate them per breakpoint.
+- **Do not let colour carry a message alone.** A status pairs its colour with an icon or a label.
+- **Arbitrary values need a reason.** A value in square brackets carries a comment saying why.
+
+<div className="sb-unstyled ds-callout">
+  <strong>Missing a token?</strong> Do not add a one-off value. Add the token to
+  the token file first: a new token is a decision about the brand, made once for
+  every component.
+</div>

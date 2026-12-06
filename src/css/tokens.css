@@ -1,0 +1,437 @@
+/*
+  Range design tokens — the single source for brand values.
+
+  Source: the original Range Travel website design in Figma, whose variables
+  come from the "Range Design System" library (Colours/*, Spacing/*, Radius/*,
+  Size/*, text styles). Names follow Figma so a value in a design maps to one
+  class: Figma "Spacing/ml" is `sp-ml` (p-sp-ml, gap-sp-ml…), "Heading 2" is
+  `type-heading-2`. Figma has two modes, Mobile (393) and Desktop (1440); the
+  site switches from one to the other at 1024px (`scr-1024`).
+
+  Imported by app.css. Components use the utilities below; a component style
+  block reaches them with `@reference "@css/design-system.css";` and `@apply`.
+
+  Tokens marked "not in Figma" were kept from the existing site because the
+  design file doesn't define them; each is either added to Figma or retired.
+
+  See docs/tokens.md for the full table.
+*/
+
+@theme {
+  /* ── Colours ──────────────────────────────────────────────────────────── */
+  /* Figma Colours/* */
+  --color-primary: #020617;
+  --color-accent: #f9f5ef;
+  --color-neutral-100: #f7f7f7;
+  --color-neutral-200: #eeeeee;
+  /* Was #eeeeee (a copy of 200) on the site; Figma has #e0e0e0. */
+  --color-neutral-300: #e0e0e0;
+  --color-neutral-400: #cbcbcb;
+  --color-neutral-500: #b5b9be;
+  --color-neutral-600: #4f4f4f;
+  /* Status colours — not in the Figma frames; kept from the site. */
+  --color-success: #15b097;
+  --color-warning: #eda145;
+  --color-error: #c03744;
+  /* Range Best Awards — raw fills on the Figma Awards page, not library
+     variables: the dark band and cards, the gold accents, the timeline rule. */
+  --color-awards-dark: #231f20;
+  --color-awards-gold: #b4975a;
+  --color-awards-rule: #d6d4d0;
+
+  /* ── Fonts ────────────────────────────────────────────────────────────── */
+  /* Figma "Fields" (headings, display) and "Gibson" (everything else),
+     both served by Adobe Fonts. */
+  /* sans-serif, not serif: Fields has no macron vowels (the "ā" in Māori),
+     so the browser takes those from the fallback, and a serif fallback
+     changes where titles wrap. Kept as the site has always had it. */
+  --font-primary: 'fields', sans-serif;
+  --font-secondary: 'canada-type-gibson', sans-serif;
+
+  /* ── Line heights and letter spacing (used by the type styles) ────────── */
+  --leading-display: 1;
+  --leading-body-lg: 1.2;
+  --leading-body: 1.4;
+  /* Figma gives letter spacing in %: 18% → 0.18em. */
+  --tracking-text: 0.005em;
+  --tracking-caption: 0.18em;
+  --tracking-caption-wide: 0.28em;
+
+  /* ── Font sizes (desktop values; type-* utilities hold the mobile ones) ─ */
+  /* Size only, kept for existing `text-heading-1`-style classes. New code
+     uses the type-* utilities, which also set font, weight, line height,
+     letter spacing and the mobile size. */
+  --text-sm: 0.75rem;
+  --text-sml: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-display-1: 8.75rem;
+  --text-display-2: 6rem;
+  --text-display-3: 4.5rem;
+  --text-display-4: 4rem;
+  --text-display-5: 3rem; /* not in Figma */
+  --text-display-6: 2rem; /* not in Figma */
+  --text-heading-1: 3rem;
+  --text-heading-2: 2rem;
+  --text-heading-3: 1.5rem;
+  --text-heading-4: 1.125rem;
+  --text-subtitle-1: 4.5rem;
+  --text-subtitle-2: 3rem;
+  --text-subtitle-3: 1.125rem;
+  --text-subtitle-4: 0.875rem;
+  --text-body-1: 3.25rem;
+  --text-body-mobile-1: 2rem;
+  --text-body-2: 2rem;
+  --text-body-3: 1.5rem;
+  --text-caption-1: 0.75rem;
+  --text-caption-2: 1rem;
+  --text-caption-3: 1.25rem;
+
+  /* ── Spacing ──────────────────────────────────────────────────────────── */
+  /* Figma Spacing/* — use as p-sp-m, gap-sp-l, mt-sp-2xl… */
+  --spacing-sp-2xs: 0.25rem; /* 4 */
+  --spacing-sp-xs: 0.375rem; /* 6 */
+  --spacing-sp-s: 0.5rem; /* 8 */
+  --spacing-sp-sm: 0.75rem; /* 12 */
+  --spacing-sp-m: 1rem; /* 16 */
+  --spacing-sp-base: 1rem; /* 16 */
+  --spacing-sp-ml: 1.5rem; /* 24 */
+  --spacing-sp-l: 2rem; /* 32 */
+  --spacing-sp-xl: 3rem; /* 48 */
+  --spacing-sp-2xl: 4rem; /* 64 */
+  --spacing-sp-3xl: 6rem; /* 96 */
+  --spacing-sp-4xl: 7.5rem; /* 120 */
+  --spacing-sp-5xl: 10rem; /* 160 */
+
+  /* Layout spacing that changes between mobile and desktop (values in
+     :root below): px-gutter, py-section, mb-section, gap-section-header… */
+  --spacing-gutter: var(--page-gutter);
+  --spacing-section: var(--section-space);
+  /* Half the gap: Section puts this above and below itself, so two
+     sections in a row are a full gap apart. */
+  --spacing-section-half: calc(var(--section-space) / 2);
+  --spacing-section-header: var(--section-header-space);
+  /* Top of a page's first section (Section spaceTop="page"); see :root. */
+  --spacing-page-top: var(--page-top-space);
+
+  /* Fixed sizes kept from the site (header heights, logo, screen widths). */
+  --spacing-sp-hd: 7.875rem;
+  --spacing-sp-hd-sm: 5rem;
+  --spacing-sp-logo-w-lg: 430px;
+  --spacing-sp-logo-h-lg: 137px;
+  --spacing-sp-scr-320: 320px;
+  --spacing-sp-scr-576: 576px;
+  --spacing-sp-scr-768: 768px;
+  --spacing-sp-scr-1024: 1024px;
+  --spacing-sp-scr-1240: 1240px;
+  --spacing-sp-scr-1440: 1440px;
+
+  /* ── Content widths (max-w-content, max-w-inset, max-w-article) ───────── */
+  /* From the Figma desktop frames: 1360 page content (1440 minus 40px
+     gutters), 1128 inset blocks (CTA, newsletter, contact), 664 article
+     text column. */
+  --container-content: 85rem;
+  --container-inset: 70.5rem;
+  --container-article: 41.5rem;
+
+  /* ── Radius ───────────────────────────────────────────────────────────── */
+  /* Figma Radius/* — rounded-brd-m… The `brd-` prefix keeps these apart from
+     Tailwind's own rounded-sm/md/lg. */
+  --radius-brd-sharp: 0;
+  --radius-brd-xxs: 4px; /* not in Figma's frames; the site's value */
+  --radius-brd-xs: 4px;
+  --radius-brd-s: 8px; /* not in Figma's frames; the site's value */
+  --radius-brd-sm: 12px;
+  --radius-brd-m: 20px;
+  --radius-brd-ml: 32px; /* not in Figma's frames; the site's value */
+  --radius-brd-lg: 48px;
+  --radius-brd-xl: 72px; /* not in Figma's frames; the site's value */
+  --radius-brd-round: 999px;
+
+  /* ── Shadow ───────────────────────────────────────────────────────────── */
+  /* Figma "Drop Shadow": cards, dropdowns. */
+  --shadow-card: 0 4px 10px 0 rgb(158 158 158 / 0.25);
+
+  /* ── Tailwind defaults the components were built on ───────────────────── */
+  /* Pinned to Tailwind v3's values so the v4 upgrade changed nothing. They
+     apply to the stock `font-sans` and `text-sm`…`text-4xl` utilities; the
+     `type-*` styles do not use them. */
+  --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  /* v3's string sizes carried no line-height; drop v4's paired defaults. */
+  --text-sm--line-height: initial;
+  --text-base--line-height: initial;
+  --text-lg--line-height: initial;
+  --text-xl--line-height: initial;
+  /* v3 used fixed rem line-heights here, so they survived a font-size override. */
+  --text-xs--line-height: 1rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+
+  /* ── Motion ───────────────────────────────────────────────────────────── */
+  /* Site values: the durations and curves the components already shared.
+     duration-fast, duration-base…; ease-standard, ease-expressive. */
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 200ms;
+  --transition-duration-moderate: 300ms;
+  --transition-duration-slow: 500ms;
+  /* The curve every `transition-*` utility uses unless told otherwise. */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-transition-timing-function: var(--ease-standard);
+  /* A quick start and a long, soft landing: slides and reveals. */
+  --ease-expressive: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ── Breakpoints ──────────────────────────────────────────────────────── */
+  --breakpoint-scr-320: 320px;
+  --breakpoint-scr-576: 576px;
+  --breakpoint-scr-768: 768px;
+  --breakpoint-scr-1024: 1024px;
+  --breakpoint-scr-1240: 1240px;
+  --breakpoint-scr-1440: 1440px;
+}
+
+/* ── Layout values that change with the screen ──────────────────────────── */
+/* Measured in Figma: 16px side padding and 64px between sections on mobile;
+   40px and 160px on desktop; 32px / 64px between a section's heading and its
+   content. Figma has no tablet frames, so 768–1023px takes a 24px gutter. */
+:root {
+  --page-gutter: 1rem;
+  --section-space: 4rem;
+  --section-header-space: 2rem;
+
+  @media (width >= 48rem) {
+    --page-gutter: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    --page-gutter: 2.5rem;
+    --section-space: 10rem;
+    --section-header-space: 4rem;
+  }
+}
+
+/* Space above a page's first section, under the fixed header. The header
+   (AppHeader) is fixed, and its spacer is 64px up to 575px wide, 128px up
+   to 1024px and nothing above, so this makes up the difference: Figma puts
+   the page content 32px under the navbar on mobile and 64px on desktop.
+   Replace with plain --section-header-space once the header is rebuilt with
+   a consistent spacer. */
+:root {
+  --page-top-space: var(--section-header-space);
+
+  @media (width >= 36rem) {
+    --page-top-space: 0px;
+  }
+
+  /* Above 1024px: clear the 132px header (8.25rem), less the spacer's
+     16px margin, then the 64px gap. */
+  @media (width > 64rem) {
+    --page-top-space: calc(8.25rem - 1rem + var(--section-header-space));
+  }
+}
+
+/* ── Page container ─────────────────────────────────────────────────────── */
+/* Full width with the page gutter, content capped at 1360px and centred. */
+@utility page-container {
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* ── Type styles ────────────────────────────────────────────────────────── */
+/* One utility per Figma text style: font, weight, size, line height and
+   letter spacing. Use the one that matches the design, whatever the HTML
+   tag: an h2 can be type-heading-1.
+
+   Fields Light (300): Display. Fields Regular (400): Heading.
+   Gibson Book (300): Subtitle, Body. Gibson Regular (400): Caption, Button.
+
+   Sizes are fluid: each grows in a straight line from its Figma mobile size
+   on a 393px screen to its Figma desktop size at 1440px, and stays put
+   outside that range. rem + vw (not vw alone) so browser zoom and the
+   reader's font-size setting still scale the text, and no style grows more
+   than 2.5x, so text can still be zoomed to 200%. Display 1 has no mobile
+   size in Figma; it starts at Display 2's (72px).
+
+   Each size's comment gives its Figma mobile → desktop size in px. To
+   change one, recompute clamp(min, min - slope * 393px + slope * 100vw, max)
+   with slope = (max - min) / (1440 - 393), written in rem (px / 16). */
+
+:root {
+  --type-display-1: clamp(4.5rem, 2.9047rem + 6.4947vw, 8.75rem); /* 72 → 140 */
+  --type-display-2: clamp(4.5rem, 3.937rem + 2.2923vw, 6rem); /* 72 → 96 */
+  --type-display-3: clamp(4rem, 3.8123rem + 0.7641vw, 4.5rem); /* 64 → 72 */
+  --type-display-4: clamp(3rem, 2.6246rem + 1.5282vw, 4rem); /* 48 → 64 */
+  --type-heading-1: clamp(2rem, 1.6246rem + 1.5282vw, 3rem); /* 32 → 48 */
+  --type-heading-2: clamp(1.5rem, 1.3123rem + 0.7641vw, 2rem); /* 24 → 32 */
+  --type-heading-3: clamp(1.125rem, 0.9842rem + 0.5731vw, 1.5rem); /* 18 → 24 */
+  --type-heading-4: clamp(1rem, 0.9531rem + 0.191vw, 1.125rem); /* 16 → 18 */
+  --type-subtitle-1: clamp(3rem, 2.437rem + 2.2923vw, 4.5rem); /* 48 → 72 */
+  --type-subtitle-2: clamp(2rem, 1.6246rem + 1.5282vw, 3rem); /* 32 → 48 */
+  --type-subtitle-3: 1.125rem; /* 18 */
+  --type-subtitle-4: 0.875rem; /* 14 */
+  --type-body-1: clamp(2rem, 1.5308rem + 1.9102vw, 3.25rem); /* 32 → 52 */
+  --type-body-2: clamp(1.5rem, 1.3123rem + 0.7641vw, 2rem); /* 24 → 32 */
+  --type-body-3: clamp(1rem, 0.8123rem + 0.7641vw, 1.5rem); /* 16 → 24 */
+  --type-caption-1: 0.75rem; /* 12 */
+  --type-caption-2: 1rem; /* 16 */
+  --type-caption-3: clamp(1rem, 0.9062rem + 0.382vw, 1.25rem); /* 16 → 20 */
+  --type-button: 1rem; /* 16 */
+}
+
+@utility type-display-1 {
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--type-display-1);
+  line-height: var(--leading-display);
+  letter-spacing: 0;
+}
+
+@utility type-display-2 {
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--type-display-2);
+  line-height: var(--leading-display);
+  letter-spacing: 0;
+}
+
+@utility type-display-3 {
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--type-display-3);
+  line-height: var(--leading-display);
+  letter-spacing: 0;
+}
+
+@utility type-display-4 {
+  font-family: var(--font-primary);
+  font-weight: 300;
+  font-size: var(--type-display-4);
+  line-height: var(--leading-display);
+  letter-spacing: 0;
+}
+
+@utility type-heading-1 {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: var(--type-heading-1);
+  line-height: var(--leading-display);
+  letter-spacing: 0;
+}
+
+@utility type-heading-2 {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: var(--type-heading-2);
+  line-height: var(--leading-display);
+  letter-spacing: 0;
+}
+
+@utility type-heading-3 {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: var(--type-heading-3);
+  line-height: var(--leading-display);
+  letter-spacing: 0;
+}
+
+@utility type-heading-4 {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: var(--type-heading-4);
+  line-height: var(--leading-display);
+  letter-spacing: 0;
+}
+
+@utility type-subtitle-1 {
+  font-family: var(--font-secondary);
+  font-weight: 300;
+  font-size: var(--type-subtitle-1);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-text);
+}
+
+@utility type-subtitle-2 {
+  font-family: var(--font-secondary);
+  font-weight: 300;
+  font-size: var(--type-subtitle-2);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-text);
+}
+
+@utility type-subtitle-3 {
+  font-family: var(--font-secondary);
+  font-weight: 300;
+  font-size: var(--type-subtitle-3);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-text);
+}
+
+@utility type-subtitle-4 {
+  font-family: var(--font-secondary);
+  font-weight: 300;
+  font-size: var(--type-subtitle-4);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-text);
+}
+
+@utility type-body-1 {
+  font-family: var(--font-secondary);
+  font-weight: 300;
+  font-size: var(--type-body-1);
+  line-height: var(--leading-body-lg);
+  letter-spacing: 0;
+}
+
+@utility type-body-2 {
+  font-family: var(--font-secondary);
+  font-weight: 300;
+  font-size: var(--type-body-2);
+  line-height: var(--leading-body);
+  letter-spacing: 0;
+}
+
+@utility type-body-3 {
+  font-family: var(--font-secondary);
+  font-weight: 300;
+  font-size: var(--type-body-3);
+  line-height: var(--leading-body);
+  letter-spacing: 0;
+}
+
+/* Captions are often uppercase (eyebrows) but not always (bylines), so the
+   case is left to the component: add `uppercase` where the design has it. */
+@utility type-caption-1 {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  font-size: var(--type-caption-1);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-caption);
+}
+
+@utility type-caption-2 {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  font-size: var(--type-caption-2);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-caption);
+}
+
+@utility type-caption-3 {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  font-size: var(--type-caption-3);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-caption-wide);
+}
+
+/* Figma "Button Text". */
+@utility type-button {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  font-size: var(--type-button);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-text);
+}

@@ -1,0 +1,298 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Design tokens" />
+
+# Design tokens
+
+A token is a named design decision: a colour, a text style, a space. Components do not write raw
+values. They use a token's name, so a change to the brand is made once, in one file, and every
+component follows.
+
+All tokens live in `src/css/tokens.css`. Nothing else defines a brand value.
+
+## From a design to a class
+
+Every token takes the same three steps. A component only ever touches the last one.
+
+<ol className="sb-unstyled ds-flow">
+  <li className="ds-flow-step">
+    <p className="ds-flow-label">1 · Design</p>
+    <p className="ds-flow-value">
+      <span className="ds-swatch" />
+      Colours/Primary
+    </p>
+    <p className="ds-flow-note">
+      The variable a designer picks in the design library. Its value is #020617.
+    </p>
+  </li>
+  <li className="ds-flow-step">
+    <p className="ds-flow-label">2 · Token</p>
+    <p className="ds-flow-value">--color-primary</p>
+    <p className="ds-flow-note">
+      The same value under the same name, in tokens.css. Change it here and
+      nowhere else.
+    </p>
+  </li>
+  <li className="ds-flow-step">
+    <p className="ds-flow-label">3 · Class</p>
+    <p className="ds-flow-value">bg-primary</p>
+    <p className="ds-flow-note">What you write in a component.</p>
+  </li>
+</ol>
+
+Names are shared on purpose. "Spacing/ml" in a design is `sp-ml` in code, "Heading 2" is
+`type-heading-2`, "Radius/m" is `rounded-brd-m`. Reading a design, you already know the class.
+
+## Anatomy of a name
+
+A class is a utility and a token. The utility says what is being set; the token says to what.
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Class</th>
+      <th scope="col">Utility</th>
+      <th scope="col">Token</th>
+      <th scope="col">Reads as</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        <code>bg-accent</code>
+      </th>
+      <td>
+        <code>bg-</code>
+      </td>
+      <td>
+        <code>accent</code>
+      </td>
+      <td>Background, in the Accent colour</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>gap-sp-l</code>
+      </th>
+      <td>
+        <code>gap-</code>
+      </td>
+      <td>
+        <code>sp-l</code>
+      </td>
+      <td>Gap, the large step of the spacing scale</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>rounded-brd-m</code>
+      </th>
+      <td>
+        <code>rounded-</code>
+      </td>
+      <td>
+        <code>brd-m</code>
+      </td>
+      <td>Corners, the medium radius</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>scr-1024:px-sp-l</code>
+      </th>
+      <td>
+        <code>px-</code>
+      </td>
+      <td>
+        <code>sp-l</code> from <code>scr-1024</code>
+      </td>
+      <td>Side padding, large, from 1024px up</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <code>type-heading-2</code>
+      </th>
+      <td>(the whole style)</td>
+      <td>
+        <code>heading-2</code>
+      </td>
+      <td>Text, in the Heading 2 style</td>
+    </tr>
+  </tbody>
+</table>
+
+The prefixes `sp-`, `brd-` and `scr-` mark a value as Range's own, apart from Tailwind's
+defaults: `p-sp-m` is on the scale, `p-4` is not.
+
+## The kinds of token
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Kind</th>
+      <th scope="col">Example classes</th>
+      <th scope="col">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Colour</th>
+      <td>
+        <code>bg-primary</code>, <code>bg-accent</code>,{' '}
+        <code>text-neutral-600</code>, <code>border-neutral-300</code>
+      </td>
+      <td>
+        Two brand colours, six neutrals, three status colours, a campaign
+        palette
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Type style</th>
+      <td>
+        <code>type-display-2</code>, <code>type-heading-1</code>,{' '}
+        <code>type-subtitle-3</code>, <code>type-caption-1</code>
+      </td>
+      <td>Each is a complete recipe, with a fluid size</td>
+    </tr>
+    <tr>
+      <th scope="row">Spacing</th>
+      <td>
+        <code>p-sp-m</code>, <code>gap-sp-l</code>, <code>mt-sp-2xl</code>
+      </td>
+      <td>Twelve steps, 4px to 160px</td>
+    </tr>
+    <tr>
+      <th scope="row">Page layout</th>
+      <td>
+        <code>page-container</code>, <code>px-gutter</code>,{' '}
+        <code>py-section</code>, <code>gap-section-header</code>,{' '}
+        <code>max-w-content</code>
+      </td>
+      <td>Change between mobile and desktop by themselves</td>
+    </tr>
+    <tr>
+      <th scope="row">Breakpoint</th>
+      <td>
+        <code>scr-768:</code>, <code>scr-1024:</code>
+      </td>
+      <td>Mobile first; 1024 is where mobile becomes desktop</td>
+    </tr>
+    <tr>
+      <th scope="row">Radius and shadow</th>
+      <td>
+        <code>rounded-brd-m</code>, <code>shadow-card</code>
+      </td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
+### A type style is a complete recipe
+
+One class sets the family, weight, size, line height and letter spacing together.
+`type-heading-1` is Fields Regular, 32px on a phone growing to 48px on a desktop, with a line
+height of 1. Display and headings use Fields; subtitles, body, captions and buttons use Gibson.
+
+Pick the style the design names, whatever the HTML tag, and do not add a weight, tracking or
+leading class on top of it. The one addition is `uppercase` on a caption used as an eyebrow.
+
+### Sizes are fluid
+
+A type size is not a step at a breakpoint. It grows in a straight line from its mobile size on a
+393px screen to its desktop size at 1440px, and holds outside that range. So a type style needs
+no `scr-*` variants.
+
+## Where to look a token up
+
+The Foundations pages read their values from the token file, and a test fails if a token is
+added, renamed or removed without the page keeping up. Every token, variable and class on them
+copies on click.
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Page</th>
+      <th scope="col">What it answers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        <a
+          href="./?path=/story/foundations-color-palette--palette"
+          target="_top"
+        >
+          Palette
+        </a>
+      </th>
+      <td>Every colour and its value</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <a
+          href="./?path=/story/foundations-color-applying-color--applying-color"
+          target="_top"
+        >
+          Applying color
+        </a>
+      </th>
+      <td>Which colour does which job, and the contrast of each pairing</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <a
+          href="./?path=/story/foundations-typography-typefaces--typefaces"
+          target="_top"
+        >
+          Typefaces
+        </a>
+      </th>
+      <td>
+        The two families, line heights, letter spacing and how sizes scale
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <a
+          href="./?path=/story/foundations-typography-type-styles--type-styles"
+          target="_top"
+        >
+          Type styles
+        </a>
+      </th>
+      <td>Every type style, what it sets and what it is for</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <a href="./?path=/story/foundations-spacing--spacing" target="_top">
+          Spacing
+        </a>
+      </th>
+      <td>The spacing scale, and who owns the space between things</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <a href="./?path=/story/foundations-layout--layout" target="_top">
+          Layout
+        </a>
+      </th>
+      <td>The page frame, content widths and breakpoints</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <a
+          href="./?path=/story/foundations-shape-elevation--shape-elevation"
+          target="_top"
+        >
+          Shape &amp; elevation
+        </a>
+      </th>
+      <td>Corner radii and the shadow</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        <a href="./?path=/story/foundations-logos--logos" target="_top">
+          Logos
+        </a>
+      </th>
+      <td>The brand marks and the component that draws them</td>
+    </tr>
+  </tbody>
+</table>

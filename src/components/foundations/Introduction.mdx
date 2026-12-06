@@ -1,0 +1,231 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Introduction" />
+
+<div className="sb-unstyled ds-hero">
+  <h1 className="ds-hero-title">One library for every Range page</h1>
+  <p className="ds-lead">
+    The components, tokens and rules rangetravel.com is built from. Every
+    example here is the real component from{' '}
+    <code>src/components</code>, rendered live, so what
+    you see is what a traveller gets.
+  </p>
+</div>
+
+## How the system is layered
+
+The brand reaches a page through three layers. Each has its own home, because a design, a value
+and a component change for different reasons.
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Layer</th>
+      <th scope="col">What it holds</th>
+      <th scope="col">Where it lives</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Design</th>
+      <td>Page designs, text styles and the variables behind them</td>
+      <td>The Range design library and page designs, in Figma</td>
+    </tr>
+    <tr>
+      <th scope="row">Design tokens</th>
+      <td>Colours, type styles, spacing, page layout, radii, the shadow</td>
+      <td>
+        <code>src/css/tokens.css</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Components</th>
+      <td>The building blocks, styled from tokens</td>
+      <td>
+        <code>src/components</code>, shown in this
+        Storybook
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+The rule that ties them together: the brand is authored in design, tokens are the single place it
+is distributed from, and components consume tokens. Design and code share one set of names, so a
+value in a design maps to one class. [Design tokens](?path=/docs/getting-started-design-tokens--docs)
+explains the token layer; [Using tokens in code](?path=/docs/getting-started-using-tokens-in-code--docs)
+shows how to write with it.
+
+## Finding your way around
+
+The sidebar is ordered by what a thing is for, not by the folder its file sits in.
+
+<div className="sb-unstyled ds-grid">
+  <div className="ds-card">
+    <p className="ds-card-title">Getting Started</p>
+    <p className="ds-card-text">
+      How the system is put together and how to write with it, and an index of
+      every component.
+    </p>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Foundations</p>
+    <p className="ds-card-text">
+      Colour, typography, spacing, layout, shape, motion and logos. Every value
+      is read from the token file and copies on click.
+    </p>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Components</p>
+    <p className="ds-card-text">
+      Eleven purpose categories, from Action to Overlay. One page per component
+      you would pick.
+    </p>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Features</p>
+    <p className="ds-card-text">
+      Components that belong to one area of the site: Awards, Homepage, Hotels,
+      Offers, Partners, Stories, Travel Guides.
+    </p>
+  </div>
+</div>
+
+### The component categories
+
+<table className="sb-unstyled ds-table">
+  <thead>
+    <tr>
+      <th scope="col">Category</th>
+      <th scope="col">What you find there</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Action</th>
+      <td>
+        Things a person presses or follows: <code>CtaButton</code>,{' '}
+        <code>IconCircleButton</code>, <code>CtaBanner</code>,{' '}
+        <code>ShareBar</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Container</th>
+      <td>
+        Surfaces that hold other content: <code>Accordion</code>,{' '}
+        <code>DirectoryCardPanel</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Content</th>
+      <td>
+        Ways to show a piece of information: <code>ImageCard</code>,{' '}
+        <code>PillBadge</code>, <code>ProseBlock</code>,{' '}
+        <code>EditorialQuote</code>, <code>BrandLogo</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Feedback &amp; Status</th>
+      <td>
+        What the site says back: <code>SearchEmptyState</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Form Controls</th>
+      <td>
+        Single inputs: <code>FormTextField</code>, <code>FormSelect</code>,{' '}
+        <code>FormCheckbox</code>, <code>SearchBar</code>, the filter controls
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Forms</th>
+      <td>
+        Whole forms and their frames: <code>FormPanel</code>,{' '}
+        <code>HubspotFormEmbed</code>, <code>NewsletterSignup</code>,{' '}
+        <code>DirectoryFilters</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Hero &amp; Opener</th>
+      <td>
+        What a page begins with: <code>ListingPageHero</code>,{' '}
+        <code>DetailHero</code>, <code>ArticleOpener</code>,{' '}
+        <code>PageIntro</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Layout</th>
+      <td>
+        Page and grid structure: <code>Section</code>,{' '}
+        <code>SectionHeading</code>, <code>ImageCardGrid</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Media</th>
+      <td>
+        Photographs and video: <code>FigureBlock</code>,{' '}
+        <code>ImageGallery</code>, <code>MediaPair</code>,{' '}
+        <code>VideoBlock</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Navigation</th>
+      <td>
+        Moving around the site: <code>BreadcrumbTrail</code>,{' '}
+        <code>RuledPromoList</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Overlay</th>
+      <td>
+        Layers above the page: <code>CtaModalForm</code>,{' '}
+        <code>StickyCtaBar</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## Finding a component
+
+A page is named after the component's file, exactly as you import it. If the code says
+`import SectionHeading from '…/design-system/SectionHeading.vue'`, search for `SectionHeading`.
+
+- **One page per component you would pick from the library.** Variants and ready-made
+  configurations are stories on that page.
+- **A component used across the site sits in a purpose category; one that belongs to a single
+  area sits under Features.** `ImageCard` is Content; `AwardsCarousel` is Features/Awards.
+- **Contentful decides what a page shows.** A section authored in Contentful is matched to a
+  component in `sections/registry.ts`; this Storybook shows the component on its own, with sample
+  content.
+
+## Working rules
+
+<div className="sb-unstyled ds-grid">
+  <div className="ds-card">
+    <p className="ds-card-title">Use what exists</p>
+    <p className="ds-card-text">
+      Build sections from the library and match how existing pages use it. Check
+      here before writing any interface code.
+    </p>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Variant before new</p>
+    <p className="ds-card-text">
+      When nothing fits exactly, extend an existing component with a prop. Add a
+      new component only when no existing one can do the job.
+    </p>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Tokens only</p>
+    <p className="ds-card-text">
+      Colour, type, spacing and motion come from tokens. If a value is missing,
+      add it to the token file first, then use it.
+    </p>
+  </div>
+  <div className="ds-card">
+    <p className="ds-card-title">Earn a place</p>
+    <p className="ds-card-text">
+      A component joins the library with a story, a test, token-only styling,
+      visible keyboard focus and checked contrast.
+    </p>
+  </div>
+</div>

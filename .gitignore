@@ -1,0 +1,8 @@
+node_modules
+storybook-static
+tests/visual/results
+tests/visual/report
+test-results
+*.log
+.DS_Store
+.env*

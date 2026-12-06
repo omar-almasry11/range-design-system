@@ -1,0 +1,33 @@
+/*
+  The design-system library's stylesheet: Tailwind, the tokens and the
+  variants the components use. Storybook and the tests load this file; an
+  app using the library imports it once (or reaches the same pieces through
+  its own Tailwind entry).
+*/
+@import 'tailwindcss';
+@import './tokens.css';
+@import './design-system-base.css';
+
+@source '../components';
+@source '../internal';
+@source '../../node_modules/preline/preline.js';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Preline v2's Tailwind plugin is v3-only; these are the variants the
+   components use. */
+@custom-variant hs-overlay-open {
+  &.open { @slot; }
+  .open & { @slot; }
+}
+@custom-variant hs-dropdown-open {
+  .hs-dropdown.open > & { @slot; }
+  .hs-dropdown.open .hs-dropdown-toggle & { @slot; }
+  .hs-dropdown.open > .hs-dropdown-menu > & { @slot; }
+}
+@custom-variant hs-accordion-active {
+  &.hs-accordion.active { @slot; }
+  .hs-accordion.active > & { @slot; }
+  .hs-accordion.active > .hs-accordion-toggle & { @slot; }
+  .hs-accordion.active > .hs-accordion-heading > .hs-accordion-toggle & { @slot; }
+}
