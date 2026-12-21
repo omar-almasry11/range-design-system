@@ -141,11 +141,14 @@ export const Variants: Story = {
  * featured guide with its title over the photo.
  */
 export const CoverStyles: Story = {
+  // Left-aligned with a small inset, so the row lines up with text beside it
+  // when the story is embedded; the inset leaves room for the books' shadow.
+  parameters: { layout: 'fullscreen' },
   render: () => ({
     components: { Book },
     setup: () => ({ guide: guides[1], issue: issues[0], featured: guides[0] }),
     template: `
-      <div style="${row(32)}">
+      <div style="${row(32)}padding:24px 8px;">
         <Book v-bind="guide" variant="stripe" />
         <Book v-bind="issue" variant="cover" />
         <Book v-bind="featured" variant="overlay" />
