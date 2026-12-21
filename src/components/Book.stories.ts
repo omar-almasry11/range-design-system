@@ -148,7 +148,7 @@ export const CoverStyles: Story = {
     components: { Book },
     setup: () => ({ guide: guides[1], issue: issues[0], featured: guides[0] }),
     template: `
-      <div style="${row(32)}padding:24px 8px;">
+      <div style="${row(56)}padding:24px 8px;">
         <Book v-bind="guide" variant="stripe" />
         <Book v-bind="issue" variant="cover" />
         <Book v-bind="featured" variant="overlay" />
