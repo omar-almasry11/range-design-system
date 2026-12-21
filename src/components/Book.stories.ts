@@ -135,6 +135,24 @@ export const Variants: Story = {
   }),
 }
 
+/**
+ * Three cover styles in one row, for showing the range at a glance: a guide
+ * with a photo band, a magazine issue whose image is the whole cover, and the
+ * featured guide with its title over the photo.
+ */
+export const CoverStyles: Story = {
+  render: () => ({
+    components: { Book },
+    setup: () => ({ guide: guides[1], issue: issues[0], featured: guides[0] }),
+    template: `
+      <div style="${row(32)}">
+        <Book v-bind="guide" variant="stripe" />
+        <Book v-bind="issue" variant="cover" />
+        <Book v-bind="featured" variant="overlay" />
+      </div>`,
+  }),
+}
+
 /** Photo as the whole cover, eyebrow and title over it — the featured travel guide book. */
 export const Overlay: Story = {
   args: { ...guides[0], variant: 'overlay', size: 'lg' },
