@@ -15,7 +15,7 @@ describe('AdvisorCard', () => {
         name: 'Jacqueline Walsh',
         href: '/advisor/jacqueline-walsh',
         image: 'p.jpg',
-        agency: 'Destinations Travel',
+        agency: 'Northwind Travel',
         icons: ['a', 'b'],
         destinations: ['Italy', 'France'],
         moreDestinations: 3,
@@ -27,7 +27,7 @@ describe('AdvisorCard', () => {
     )
     expect(wrapper.get('img').attributes('alt')).toBe('Jacqueline Walsh')
     expect(wrapper.get('h2').text()).toBe('Jacqueline Walsh')
-    expect(wrapper.text()).toContain('Destinations Travel')
+    expect(wrapper.text()).toContain('Northwind Travel')
     expect(wrapper.findAll('.icon')).toHaveLength(2)
     expect(wrapper.text()).toContain('Italy')
     expect(wrapper.text()).toContain('+3 more')

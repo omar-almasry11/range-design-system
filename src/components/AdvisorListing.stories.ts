@@ -17,7 +17,7 @@ const advisors = [
   name,
   href: '#',
   image: PORTRAIT,
-  agency: 'Destinations Travel and Cruise Centre',
+  agency: 'Northwind Travel and Cruises',
   icons: ['cruise-illustration-sm', 'adventuresm', 'groupssm'],
   destinations: i % 2 ? ['Italy', 'France'] : ['Worldwide'],
 }))

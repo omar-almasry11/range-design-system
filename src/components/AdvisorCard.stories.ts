@@ -21,7 +21,7 @@ const meta = {
     name: 'Jacqueline Walsh',
     href: '#',
     image: PORTRAIT,
-    agency: 'Destinations Travel and Cruise Centre',
+    agency: 'Northwind Travel and Cruises',
     icons: [
       'cruise-illustration-sm',
       'adventuresm',
