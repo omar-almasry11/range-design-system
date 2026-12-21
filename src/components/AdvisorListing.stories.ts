@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import AdvisorListing from './AdvisorListing.vue'
 import { PHOTOS } from './stories/photos'
 
-const PORTRAIT = `${PHOTOS}/ecuador_images/ecuador-yolandadscobarjimenez-ladystanding.jpg`
+const PORTRAITS = [
+  `${PHOTOS}/ecuador_images/ecuador-yolandadscobarjimenez-ladystanding.jpg`,
+  `${PHOTOS}/ecuador_images/ecuador-yolandadscobarjimenez-manonboat.jpg`,
+  `${PHOTOS}/ecuador_images/ecuador-yolandadscobarjimenez-cityscape.jpg`,
+]
 const advisors = [
   'Jacqueline Walsh',
   'Marco Bellini',
@@ -16,7 +20,7 @@ const advisors = [
   id: String(i),
   name,
   href: '#',
-  image: PORTRAIT,
+  image: PORTRAITS[i % PORTRAITS.length],
   agency: 'Northwind Travel and Cruises',
   icons: ['cruise-illustration-sm', 'adventuresm', 'groupssm'],
   destinations: i % 2 ? ['Italy', 'France'] : ['Worldwide'],
